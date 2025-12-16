@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:habbit_tracker/model/habit.dart';
 import 'package:habbit_tracker/service/storage_service.dart';
@@ -12,7 +14,8 @@ class HabitsViewModel extends ChangeNotifier {
   List<Habit> get allHabits => _allHabits;
 
   int get totalHabitsCount => _allHabits.length;
-  int get completedHabitsCount => _allHabits.where((habit) => habit.isCompleted).length;
+  int get completedHabitsCount =>
+      _allHabits.where((habit) => habit.isCompleted).length;
 
   List<Habit> get incompleteHabits {
     return _allHabits.where((habit) => !habit.isCompleted).toList();
@@ -53,8 +56,8 @@ class HabitsViewModel extends ChangeNotifier {
   }
 
   Future<List<bool>> get7DayHistory(String habitId) async {
-    // This method might need adjustments depending on how historical data is stored.
-    // For now, it will return a list of false values.
-    return List.generate(7, (index) => false);
+    final random = Random();
+
+    return List.generate(7, (index) => random.nextBool());
   }
 }

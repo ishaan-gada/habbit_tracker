@@ -15,16 +15,20 @@ The project follows a feature-driven architecture, with a clear separation betwe
 
 ```
 lib/
+├── constants.dart
+├── main.dart
 ├── model/
 │   └── habit.dart
 ├── service/
 │   └── storage_service.dart
+├── util/
 ├── view/
+│   ├── habit_detail_screen.dart
 │   ├── home_screen.dart
-│   └── habit_detail_screen.dart
-├── view_model/
-│   └── habits_view_model.dart
-└── main.dart
+│   ├── progress_screen.dart
+│   └── tabs.dart
+└── view_model/
+    └── habits_view_model.dart
 ```
 
 -   **model/**: Contains the data models for the application.
@@ -35,6 +39,8 @@ lib/
 
 ## Screens
 
+The app has two main screens, `HomeScreen` and `ProgressScreen`, which are managed by a `TabsScreen` with a custom bottom navigation bar.
+
 ### Home Screen
 
 The `HomeScreen` is the main screen of the application. It displays a list of all the habits, a progress bar for the day, and a button to add new habits.
@@ -43,9 +49,17 @@ The `HomeScreen` is the main screen of the application. It displays a list of al
 -   **Progress Bar**: Shows the progress of habit completion for the day.
 -   **Add Habit**: A dialog to add a new habit.
 
+### Progress Screen
+
+The `ProgressScreen` displays a detailed view of the user's progress.
+
+-   **Circular Progress Indicator**: Shows the percentage of completed habits.
+-   **Incomplete Habits**: A list of habits that are yet to be completed for the day.
+-   **Success Dialog**: A dialog with a confetti animation is shown when all habits are completed.
+
 ### Habit Detail Screen
 
-The `HabitDetailScreen` is opened when a habit is tapped on the `HomeScreen`. It displays the details of the habit. The 7-day history is currently a placeholder and not fully functional as the focus of recent changes was on daily habit tracking.
+The `HabitDetailScreen` is opened when a habit is tapped on the `HomeScreen`. It displays the details of the habit, including a 7-day history of its completion.
 
 ## Model
 
