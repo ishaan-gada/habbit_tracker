@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Habit Tracker
 
 A Flutter-based mobile application for tracking daily habits. This project is built with a focus on a clean architecture and clear separation of concerns.
@@ -88,3 +89,7 @@ This project uses the `provider` package for state management. `ChangeNotifier` 
 -   **`Consumer`**: Used in the UI to listen for changes in the `HabitsViewModel` and rebuild the UI accordingly.
 
 The `provider` package was chosen because it is simple, easy to use, and well-suited for the needs of this application. It allows for a clean separation of concerns between the UI and the business logic.
+=======
+# habbit_tracker
+A Flutter-based mobile application for tracking daily habits. This project is built with a focus on a clean architecture and clear separation of concerns.
+>>>>>>> 387086fdfc54b4aadc3c7cb5d756953a0559e036
